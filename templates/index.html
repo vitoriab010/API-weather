@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Meus Repositórios</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Repositórios de {{ repositorios[0].owner.login if repositorios else 'Usuário' }}</h1>
+
+    <div class="container">
+        {% if repositorios %}
+            {% for repo in repositorios %}
+                <div class="repo-card">
+                    <h3>{{ repo.name }}</h3>
+                    <p>{{ repo.description if repo.description else 'Sem descrição.' }}</p>
+                    <a href="{{ repo.html_url }}" target="_blank">Ver no GitHub</a>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>Nenhum repositório encontrado ou erro na API.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
